@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant - Commander</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">Restaurant</a>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="menu.html" class="nav-link">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link active">Commander</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">À propos</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <div class="container">
+                <h1>Commander</h1>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Contactez-nous</h2>
+                        <p>Pour passer commande, vous pouvez nous contacter directement par téléphone ou email, ou utiliser notre formulaire de commande en ligne.</p>
+                        
+                        <div class="contact-buttons">
+                            <a href="tel:+22791588652" class="btn-contact">
+                                <span class="btn-icon">📞</span>
+                                Appeler
+                            </a>
+                            <a href="mailto:restaurant@example.com?subject=Commande" class="btn-contact">
+                                <span class="btn-icon">✉️</span>
+                                Envoyer un mail
+                            </a>
+                        </div>
+                        
+                        <div class="address-hours">
+                            <h3>Adresse</h3>
+                            <p>123 Rue du Goût<br>75000 Niamey</p>
+                            
+                            <h3>Horaires</h3>
+                            <p><strong>Lundi - Vendredi</strong><br>11h30 - 14h30, 18h30 - 22h30</p>
+                            <p><strong>Samedi - Dimanche</strong><br>12h00 - 15h00, 19h00 - 23h00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-form">
+                        <h2>Commander en ligne</h2>
+                        <p>Remplissez le formulaire ci-dessous pour passer votre commande :</p>
+                        
+                        <form id="commande-form" class="commande-form">
+                            <div class="form-group">
+                                <label for="nom">Nom complet *</label>
+                                <input type="text" id="nom" name="nom" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="telephone">Téléphone *</label>
+                                <input type="tel" id="telephone" name="telephone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="adresse">Adresse de livraison *</label>
+                                <textarea id="adresse" name="adresse" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date-livraison">Date et heure de livraison *</label>
+                                <input type="datetime-local" id="date-livraison" name="date-livraison" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Type de commande *</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="type-commande" value="livraison" checked>
+                                        <span class="radio-custom"></span>
+                                        Livraison
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="type-commande" value="emporter">
+                                        <span class="radio-custom"></span>
+                                        À emporter
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="plats">Plats commandés *</label>
+                                <div class="plats-container">
+                                    <div class="plat-item">
+                                        <div class="plat-select">
+                                            <select name="plat[]" required>
+                                                <option value="">Sélectionnez un plat</option>
+                                                <option value="salade-fraiche">Salade Fraîche - 1500 Francs cfa</option>
+                                                <option value="soupe-jour">Soupe du Jour - 5000 Francs cfa</option>
+                                                <option value="poulet-roti">Poulet Rôti - 7000 Francs cfa</option>
+                                                <option value="pates-fraiches">Pâtes Fraîches - 4500 Francs cfa</option>
+                                                <option value="poisson-jour">Poisson du Jour - 6000 Francs cfa</option>
+                                                <option value="fondant-chocolat">Fondant au Chocolat - 6500 Francs cfa</option>
+                                                <option value="tarte-fruits">Tarte aux Fruits - 4000 Francs cfa</option>
+                                            </select>
+                                        </div>
+                                        <div class="plat-quantite">
+                                            <label>Quantité:</label>
+                                            <input type="number" name="quantite[]" min="1" max="10" value="1" required>
+                                        </div>
+                                        <button type="button" class="btn-remove-plat" style="display: none;">×</button>
+                                    </div>
+                                </div>
+                                <button type="button" id="ajouter-plat" class="btn-ajouter">+ Ajouter un autre plat</button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="instructions">Instructions spéciales</label>
+                                <textarea id="instructions" name="instructions" rows="3" placeholder="Allergies, préférences alimentaires, etc."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="paiement">Méthode de paiement *</label>
+                                <select id="paiement" name="paiement" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="especes">Espèces à la livraison</option>
+                                    <option value="mobile">Paiement mobile</option>
+                                    <option value="carte">Carte bancaire (à la livraison)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-submit">
+                                <button type="submit" class="btn-primary">Valider la commande</button>
+                            </div>
+                        </form>
+                        
+                        <div id="confirmation" class="confirmation-message" style="display: none;">
+                            <div class="confirmation-content">
+                                <h3>Commande envoyée !</h3>
+                                <p>Merci pour votre commande. Nous vous contacterons dans les plus brefs délais pour confirmer.</p>
+                                <button id="nouvelle-commande" class="btn-order">Passer une nouvelle commande</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Restaurant</h3>
+                    <p>Des plats délicieux, préparés avec amour depuis 2010.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun - Ven: 11h30 - 14h30, 18h30 - 22h30</p>
+                    <p>Sam - Dim: 12h00 - 15h00, 19h00 - 23h00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>123 Rue du Goût, 75000 Niamey</p>
+                    <p>Tel: <a href="tel:+22791588652">91 58 86 52</a></p>
+                    <p>Email: <a href="mailto:restaurant@example.com">restaurant@example.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Restaurant. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion de l'ajout de plats
+        document.getElementById('ajouter-plat').addEventListener('click', function() {
+            const platsContainer = document.querySelector('.plats-container');
+            const newPlat = document.querySelector('.plat-item').cloneNode(true);
+            
+            // Réinitialiser les valeurs
+            const select = newPlat.querySelector('select');
+            const quantite = newPlat.querySelector('input[type="number"]');
+            const btnRemove = newPlat.querySelector('.btn-remove-plat');
+            
+            select.value = '';
+            quantite.value = 1;
+            btnRemove.style.display = 'block';
+            
+            // Ajouter l'événement de suppression
+            btnRemove.addEventListener('click', function() {
+                newPlat.remove();
+            });
+            
+            platsContainer.appendChild(newPlat);
+        });
+
+        // Gestion de la soumission du formulaire
+        document.getElementById('commande-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulation d'envoi de commande
+            const form = this;
+            const confirmation = document.getElementById('confirmation');
+            
+            // Masquer le formulaire et afficher la confirmation
+            form.style.display = 'none';
+            confirmation.style.display = 'block';
+            
+            // Faire défiler vers la confirmation
+            confirmation.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Gestion du bouton "Nouvelle commande"
+        document.getElementById('nouvelle-commande').addEventListener('click', function() {
+            const form = document.getElementById('commande-form');
+            const confirmation = document.getElementById('confirmation');
+            
+            // Réafficher le formulaire et masquer la confirmation
+            form.style.display = 'block';
+            confirmation.style.display = 'none';
+            
+            // Réinitialiser le formulaire
+            form.reset();
+            
+            // Réinitialiser les plats (garder seulement le premier)
+            const platsContainer = document.querySelector('.plats-container');
+            const firstPlat = platsContainer.querySelector('.plat-item');
+            
+            // Supprimer tous les plats sauf le premier
+            while (platsContainer.children.length > 1) {
+                platsContainer.removeChild(platsContainer.lastChild);
+            }
+            
+            // Réinitialiser le premier plat
+            const select = firstPlat.querySelector('select');
+            const quantite = firstPlat.querySelector('input[type="number"]');
+            const btnRemove = firstPlat.querySelector('.btn-remove-plat');
+            
+            select.value = '';
+            quantite.value = 1;
+            btnRemove.style.display = 'none';
+            
+            // Faire défiler vers le formulaire
+            form.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Menu mobile
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        hamburger.addEventListener("click", mobileMenu);
+
+        function mobileMenu() {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        }
+
+        // Fermer le menu mobile en cliquant sur un lien
+        const navLink = document.querySelectorAll(".nav-link");
+
+        navLink.forEach(n => n.addEventListener("click", closeMenu));
+
+        function closeMenu() {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }
+    </script>
+</body>
+</html>
